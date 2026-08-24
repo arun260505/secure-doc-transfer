@@ -1,0 +1,547 @@
+If you're going to build this project with an AI coding assistant (ChatGPT, Claude, Cursor, GitHub Copilot, etc.), use a **Software Requirements Prompt** rather than a simple one. Here's a structured prompt that clearly defines the project.
+
+---
+
+# Prompt: Secure Digital Document Transfer Using Digital Signature and Packet-Based Transmission
+
+## Project Title
+
+**Secure Digital Document Transfer Using Digital Signature and Packet-Based Transmission**
+
+---
+
+## Project Overview
+
+Develop a full-stack web application that securely transfers documents between authenticated users using RSA-based digital signatures and packet-based transmission. The system should simulate real-world network communication by splitting documents into packets, transmitting them individually, reassembling them at the receiver, and verifying document authenticity and integrity using cryptographic techniques.
+
+The project should demonstrate concepts from Cryptography and Network Security, including Digital Signatures, SHA-256 Hashing, RSA Public Key Cryptography, Authentication, Packet Fragmentation, Packet Reassembly, and Integrity Verification.
+
+---
+
+# Objectives
+
+The system should:
+
+* Securely transfer documents between users.
+* Authenticate users before sending or receiving files.
+* Generate RSA public/private key pairs for each user.
+* Generate SHA-256 hash of uploaded documents.
+* Create digital signatures using the sender's private key.
+* Split the signed document into multiple packets.
+* Simulate packet transmission over a network.
+* Reassemble packets at the receiver.
+* Verify document integrity and sender authenticity.
+* Detect packet loss, packet tampering, duplicate packets, and document modification.
+
+---
+
+# Technology Stack
+
+Frontend
+
+* React.js
+* Tailwind CSS
+
+Backend
+
+* Node.js
+* Express.js
+
+Database
+
+* MySQL
+
+Authentication
+
+* JWT
+* bcrypt
+
+Cryptography
+
+* Node.js Crypto Module
+* RSA-2048
+* SHA-256
+
+File Upload
+
+* Multer
+
+Optional
+
+* Socket.IO for real-time transmission
+
+---
+
+# User Roles
+
+## Sender
+
+Can:
+
+* Register
+* Login
+* Upload document
+* Generate Digital Signature
+* Send document
+* Track transmission
+* View sent history
+
+---
+
+## Receiver
+
+Can:
+
+* Login
+* Receive document
+* View incoming packets
+* Reassemble packets
+* Verify Digital Signature
+* Download verified document
+* View received history
+
+---
+
+## Admin
+
+Can:
+
+* Manage users
+* View transmission logs
+* View packet logs
+* View verification reports
+* Monitor failed verifications
+
+---
+
+# Functional Requirements
+
+## Module 1
+
+User Registration
+
+The system should
+
+* Register users
+* Hash passwords using bcrypt
+* Generate RSA Public Key
+* Generate RSA Private Key
+* Store encrypted private key securely
+
+---
+
+## Module 2
+
+Login
+
+The system should
+
+* Authenticate user
+* Generate JWT Token
+* Maintain secure session
+
+---
+
+## Module 3
+
+Document Upload
+
+Allow upload of
+
+* PDF
+* DOCX
+* Images
+* Text files
+
+Maximum size
+
+50 MB
+
+---
+
+## Module 4
+
+Hash Generation
+
+After upload
+
+Generate
+
+SHA-256 Hash
+
+Store hash in database.
+
+---
+
+## Module 5
+
+Digital Signature Generation
+
+Use
+
+RSA Private Key
+
+Encrypt the SHA-256 hash.
+
+Store generated signature.
+
+---
+
+## Module 6
+
+Packet Generation
+
+Split the uploaded document into configurable packet sizes.
+
+Each packet should contain
+
+* Packet Number
+* Sequence Number
+* Source User
+* Destination User
+* Packet Size
+* Payload Data
+* Timestamp
+* SHA-256 Packet Checksum
+* More Packet Flag
+* End Packet Flag
+
+Example
+
+Packet 1
+
+Header
+
+Packet Number = 1
+
+Checksum
+
+Payload
+
+---
+
+## Module 7
+
+Packet Transmission Simulation
+
+Simulate network transmission.
+
+Packets should
+
+* Travel independently
+* Arrive out of order
+* Support packet delay
+* Support packet loss simulation
+* Support duplicate packets
+* Support packet corruption
+
+Maintain transmission logs.
+
+---
+
+## Module 8
+
+Packet Reassembly
+
+Receiver should
+
+* Collect packets
+* Verify packet checksum
+* Arrange packets using sequence number
+* Detect missing packets
+* Merge packets
+* Recover original document
+
+---
+
+## Module 9
+
+Digital Signature Verification
+
+Receiver should
+
+Generate new SHA-256 hash.
+
+Decrypt Digital Signature using sender's Public Key.
+
+Compare
+
+Original Hash
+
+and
+
+Received Hash.
+
+If both match
+
+Display
+
+"Document Verified"
+
+Otherwise
+
+Display
+
+"Document Tampered"
+
+---
+
+## Module 10
+
+Reports
+
+Generate
+
+* Transmission report
+* Verification report
+* Packet log
+* Failed packet report
+
+---
+
+# Packet Structure
+
+Each packet must contain
+
+```
+Packet Number
+
+Sequence Number
+
+Source Address
+
+Destination Address
+
+Payload Length
+
+Payload Data
+
+SHA-256 Checksum
+
+Timestamp
+
+More Packet Flag
+
+End Packet Flag
+```
+
+---
+
+# Database Tables
+
+## Users
+
+```
+id
+
+name
+
+email
+
+password_hash
+
+public_key
+
+private_key_encrypted
+
+created_at
+```
+
+---
+
+## Documents
+
+```
+document_id
+
+sender_id
+
+receiver_id
+
+document_name
+
+document_hash
+
+digital_signature
+
+status
+
+created_at
+```
+
+---
+
+## Packets
+
+```
+packet_id
+
+document_id
+
+packet_number
+
+sequence_number
+
+checksum
+
+packet_data
+
+packet_status
+
+timestamp
+```
+
+---
+
+## Transmission Logs
+
+```
+log_id
+
+document_id
+
+sender
+
+receiver
+
+packets_sent
+
+packets_received
+
+verification_status
+
+created_at
+```
+
+---
+
+# Workflow
+
+```
+User Login
+
+↓
+
+Upload Document
+
+↓
+
+Generate SHA-256 Hash
+
+↓
+
+Generate Digital Signature
+
+↓
+
+Attach Signature
+
+↓
+
+Split into Packets
+
+↓
+
+Transmit Packets
+
+↓
+
+Receive Packets
+
+↓
+
+Packet Verification
+
+↓
+
+Packet Reassembly
+
+↓
+
+Generate New Hash
+
+↓
+
+Decrypt Digital Signature
+
+↓
+
+Compare Hashes
+
+↓
+
+Verified / Tampered
+
+↓
+
+Download Document
+```
+
+---
+
+# Security Features
+
+* JWT Authentication
+* bcrypt Password Hashing
+* RSA-2048 Digital Signature
+* SHA-256 Integrity Verification
+* Packet Checksum Verification
+* Duplicate Packet Detection
+* Missing Packet Detection
+* Packet Tampering Detection
+* Secure File Storage
+* Activity Logging
+
+---
+
+# Additional Features
+
+* Packet transmission animation
+* Live transmission progress
+* Packet loss simulation
+* Packet retransmission
+* Verification certificate
+* Email notification
+* Transmission history
+* Search documents
+* Download logs
+* Admin dashboard
+
+---
+
+# Expected Output
+
+The application should visually demonstrate:
+
+* Document upload
+* Hash generation
+* Digital signature creation
+* Packet fragmentation
+* Packet transmission
+* Packet reordering
+* Packet reassembly
+* Digital signature verification
+* Tamper detection
+* Final verification result
+
+---
+
+# Expected Learning Outcomes
+
+This project should clearly demonstrate:
+
+* RSA Digital Signature
+* SHA-256 Hashing
+* Public Key Cryptography
+* Authentication
+* Packet Switching
+* Packet Fragmentation
+* Packet Reassembly
+* Network Security
+* Data Integrity
+* Non-Repudiation
+* Secure Document Transfer
+
+---
+
+This prompt is detailed enough for an AI assistant to generate a **complete production-ready project** with a clear architecture, workflow, database schema, UI, and backend logic, while remaining aligned with your Cryptography and Network Security syllabus.

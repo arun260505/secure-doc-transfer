@@ -1,0 +1,6 @@
+# The repo is authored on Windows and deployed to Linux. Normalise line endings
+# to LF in the repository so nothing arrives on the server with stray CRs.
+* text=auto eol=lf
+
+# Windows-only helper — leave it as CRLF locally.
+start.ps1 text eol=crlf

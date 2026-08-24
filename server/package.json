@@ -1,0 +1,24 @@
+{
+  "name": "secure-doc-transfer-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secure Digital Document Transfer Using Digital Signature and Packet-Based Transmission - backend",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:setup": "node scripts/setup-db.js",
+    "proof": "node scripts/proof.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1",
+    "mysql2": "^3.11.0"
+  }
+}
